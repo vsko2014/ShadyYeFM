@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShadyYeFM — as playlists do Imperator205</title>
+  <meta name="description" content="Non-stop rotation. Zero skips. As playlists públicas do Spotify de Imperator205.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070A">
+
+  <!-- Open Graph (pré-visualização ao partilhar o link) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ShadyYeFM">
+  <meta property="og:description" content="Non-stop rotation. Zero skips. As playlists do Imperator205.">
+
+  <!-- Favicon SVG inline (azul) -->
+  <link rel="icon" type="image/png" href="./assets/infernape.png">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">ShadyYeFM</h1>
+      <p class="site-tagline">Non-stop rotation. Zero skips.</p>
+      <p class="site-author">
+        Playlists de Imperator205
+        <!-- O link para o perfil só aparece se PROFILE_URL estiver preenchido em playlists.js -->
+        <a id="profile-link" class="link-subtle" href="#" target="_blank" rel="noopener noreferrer" hidden>Perfil no Spotify</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- As playlists são geradas a partir de playlists.js -->
+    <section id="playlist-grid" class="grid" aria-label="Lista de playlists"></section>
+
+    <p id="empty-state" class="empty" hidden>Ainda não há playlists. Adiciona a primeira em playlists.js.</p>
+
+    <noscript>
+      <p class="empty">Este site precisa de JavaScript ativo para mostrar as playlists.</p>
+    </noscript>
+  </main>
+
+  <!-- Rodapé vazio: serve apenas para dar espaço por baixo da lista -->
+  <footer class="site-footer" aria-hidden="true"></footer>
+
+  <script src="./playlists.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("playlist-grid");
+      var empty = document.getElementById("empty-state");
+      var profile = document.getElementById("profile-link");
+
+      // Perfil do Spotify (opcional)
+      if (typeof PROFILE_URL === "string" && PROFILE_URL.trim() !== "") {
+        profile.href = PROFILE_URL.trim();
+        profile.hidden = false;
+      }
+
+      // Aceita o URL normal do Spotify, o URI (spotify:playlist:ID) ou só o ID
+      function extractId(value) {
+        var text = String(value || "").trim();
+        var match = text.match(/playlist[\/:]([A-Za-z0-9]{10,})/);
+        if (match) return match[1];
+        return /^[A-Za-z0-9]{10,}$/.test(text) ? text : null;
+      }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      function createCard(item) {
+        var id = extractId(item.url || item.id);
+        if (!id) {
+          console.warn("Playlist ignorada (link ou ID inválido):", item);
+          return null;
+        }
+
+        var card = el("article", "card");
+
+        var head = el("div", "card-head");
+        head.appendChild(el("h2", "card-title", item.name || "Playlist sem nome"));
+        if (item.tag) head.appendChild(el("span", "tag", item.tag));
+        card.appendChild(head);
+
+        if (item.description) card.appendChild(el("p", "card-desc", item.description));
+
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://open.spotify.com/embed/playlist/" + id + "?utm_source=generator&theme=0";
+        iframe.title = "Player do Spotify: " + (item.name || "playlist");
+        iframe.height = "352";
+        iframe.loading = "lazy";
+        iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        card.appendChild(iframe);
+
+        return card;
+      }
+
+      var count = 0;
+      (typeof PLAYLISTS !== "undefined" ? PLAYLISTS : []).forEach(function (item) {
+        var card = createCard(item);
+        if (card) { grid.appendChild(card); count++; }
+      });
+
+      if (count === 0) empty.hidden = false;
+    })();
+  </script>
+</body>
+</html>
