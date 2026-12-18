@@ -42,10 +42,28 @@ const PLAYLISTS = [
 
   // EXEMPLO (playlist pública real, substitui ou apaga):
   {
-    name: "Exemplo: Today's Top Hits",
-    description: "Substitui este bloco pela primeira playlist do Imperator205.",
-    tag: "Exemplo",
-    url: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+    name: "Darth Oliver",
+    description: "Playlist brabissima de Don Toliver",
+    tag: "Don",
+    url: "https://open.spotify.com/playlist/0vb0APuI9YDgb4WPXDNx04?si=264ec7d5bd554a59"
+  },
+  {
+    name: "Dúvidas",
+    description: "Há melhor playlist que esta?",
+    tag: "EM - Kendrick - Ye - Travis - Tyler",
+    url: "https://open.spotify.com/playlist/4irCc5SLj5Vsbv2OT8YXzt?si=2e6a7092e37a42f0"
+  },
+  {
+    name: "Travis Scott",
+    description: "It´s Time to Rageeeeeee",
+    tag: "Travis",
+    url: "https://open.spotify.com/playlist/0SiDk9RYoa9xWxawQidfG2?si=8154f79d99824488"
+  },
+  {
+    name: "The Eminem Show",
+    description: "Melhor Álbum de Rap e Melhor Videoclipe - 2003 Grammy's",
+    tag: "EM",
+    url: "https://open.spotify.com/intl-pt/album/2cWBwpqMsDJC1ZUwz813lo?si=r41HgTTTRO-guyPYYl079Q"
   },
 
   /* ===== TERMINA AQUI ===== */
