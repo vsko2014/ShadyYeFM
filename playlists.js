@@ -60,10 +60,28 @@ const PLAYLISTS = [
     url: "https://open.spotify.com/playlist/0SiDk9RYoa9xWxawQidfG2?si=8154f79d99824488"
   },
   {
-    name: "The Eminem Show",
-    description: "Melhor Álbum de Rap e Melhor Videoclipe - 2003 Grammy's",
+    name: "The Dark Side of the Force",
+    description: "Personal Playlist btw",
+    tag: "Personal",
+    url: "https://open.spotify.com/playlist/6zVpKao9Ps1wAzpRLEEG22?si=4891c0fdc9a54106"
+  },
+   {
+    name: "GOAT",
+    description: "Best Rapper OAT",
     tag: "EM",
-    url: "https://open.spotify.com/intl-pt/album/2cWBwpqMsDJC1ZUwz813lo?si=r41HgTTTRO-guyPYYl079Q"
+    url: "https://open.spotify.com/playlist/4SzKUF25wIRyTpo9Su9NoH?si=abe19aa437614d9d"
+  },
+   {
+    name: "God Jesus YE",
+    description: "Ye != Kanye && Ye == God",
+    tag: "Ye",
+    url: "https://open.spotify.com/playlist/4bDeuFCYxRHbF3kt4cpNvJ?si=f9771e5981264632"
+  },
+   {
+    name: "Legends never die",
+    description: "Melhor Álbum de Rap e Melhor Videoclipe - 2003 Grammy's",
+    tag: "All of Them",
+    url: "https://open.spotify.com/playlist/5yWexfofClBEnGs38JfMHk?si=f7ee33eaadda4bca"
   },
 
   /* ===== TERMINA AQUI ===== */
